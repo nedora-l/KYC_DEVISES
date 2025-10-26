@@ -1,0 +1,46 @@
+<svg width="400" height="280" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="280" fill="#1a365d" stroke="#2d3748" stroke-width="2"/>
+  
+  <!-- Header -->
+  <rect x="10" y="10" width="380" height="40" fill="#2b6cb0" rx="5"/>
+  <text x="200" y="35" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="16" font-weight="bold">REPUBLIC OF FRANCE - PASSPORT</text>
+  
+  <!-- Photo placeholder -->
+  <rect x="20" y="60" width="80" height="100" fill="#e2e8f0" stroke="#4a5568" stroke-width="1" rx="3"/>
+  <text x="60" y="115" text-anchor="middle" fill="#4a5568" font-family="Arial, sans-serif" font-size="12">PHOTO</text>
+  
+  <!-- Personal Information -->
+  <text x="120" y="80" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="bold">SURNAME / NOM:</text>
+  <text x="120" y="95" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="11">DOE</text>
+  
+  <text x="120" y="115" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="bold">GIVEN NAMES / PRÉNOMS:</text>
+  <text x="120" y="130" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="11">JOHN MICHAEL</text>
+  
+  <text x="120" y="150" fill="white" font-family="Arial, sans-serif" font-size="12" font-weight="bold">NATIONALITY / NATIONALITÉ:</text>
+  <text x="120" y="165" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="11">FRENCH</text>
+  
+  <!-- Document Details -->
+  <text x="20" y="190" fill="white" font-family="Arial, sans-serif" font-size="11" font-weight="bold">PASSPORT NO / N° PASSEPORT:</text>
+  <text x="20" y="205" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="10">12AB34567</text>
+  
+  <text x="150" y="190" fill="white" font-family="Arial, sans-serif" font-size="11" font-weight="bold">DATE OF BIRTH / DATE DE NAISSANCE:</text>
+  <text x="150" y="205" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="10">15/03/1985</text>
+  
+  <text x="20" y="225" fill="white" font-family="Arial, sans-serif" font-size="11" font-weight="bold">SEX / SEXE:</text>
+  <text x="20" y="240" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="10">M</text>
+  
+  <text x="80" y="225" fill="white" font-family="Arial, sans-serif" font-size="11" font-weight="bold">PLACE OF BIRTH / LIEU DE NAISSANCE:</text>
+  <text x="80" y="240" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="10">PARIS, FRANCE</text>
+  
+  <text x="250" y="225" fill="white" font-family="Arial, sans-serif" font-size="11" font-weight="bold">DATE OF EXPIRY / DATE D'EXPIRATION:</text>
+  <text x="250" y="240" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="10">09/01/2030</text>
+  
+  <!-- Security elements -->
+  <circle cx="350" cy="80" r="15" fill="none" stroke="#ffd700" stroke-width="2"/>
+  <text x="350" y="85" text-anchor="middle" fill="#ffd700" font-family="Arial, sans-serif" font-size="8">SECURE</text>
+  
+  <!-- Machine readable zone simulation -->
+  <rect x="10" y="255" width="380" height="20" fill="#2d3748"/>
+  <text x="15" y="268" fill="#e2e8f0" font-family="Courier, monospace" font-size="8">P&lt;FRADOE&lt;&lt;JOHN&lt;MICHAEL&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text>
+</svg>

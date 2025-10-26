@@ -1,0 +1,102 @@
+# 🛡️ KYC/AML Compliance Agent Dashboard
+
+**Automated KYC & AML Review Interface using AI (GPT-4o)**  
+A secure, modern, and intuitive dashboard for banking compliance teams to upload, analyze, and review Know-Your-Customer (KYC) documents and Anti-Money Laundering (AML) risk flags. Powered by Gemini and built with TypeScript, Next.js, and Tailwind CSS.
+
+---
+
+## 🚀 Features
+
+### 📂 File Upload & Preview
+- Drag & drop interface for:
+  - KYC documents (PDFs, JPG/PNG)
+  - Transaction logs (CSV)
+- Real-time upload progress indicator
+- Preview panel for document validation
+
+### 🧠 AI-Powered Compliance Analysis
+- Integrates with Gemini API to:
+  - Analyze KYC documents
+  - Check document completeness
+  - Detect potential AML red flags
+  - Generate reasoning summary
+- Outputs structured compliance results
+
+### 📊 Results Panel
+- ✅ KYC Status: **Passed / Failed** with reasons
+- ⚠️ AML Risk Score: **Low / Medium / High**
+- 💬 Reasoning Summary from AI
+- 🧾 Downloadable compliance report
+
+### 🔍 Admin Dashboard
+- Filterable list of customers by:
+  - Risk score
+  - KYC status
+- Admin actions: **Approve / Escalate**
+- Reviewer comments and audit logs
+
+### 📜 Audit Trail
+- Tracks each submission with:
+  - Upload timestamps
+  - Reviewer decisions
+  - AI analysis logs
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework**: React (TypeScript) + Nextjs + genkit
+- **UI Library**: Tailwind CSS
+- **Icons**: Lucide + Custom Risk Icons
+- **Fonts**: Inter (Modern, Sans-serif)
+- **Animations**: Framer Motion (for transitions, load states)
+
+
+## ⚙️ Getting Started
+
+### Prerequisites
+- Node.js v18+ 
+- Gemini API Key
+- Yarn or npm (for frontend)
+
+---
+
+### 🔧 Setup Instructions
+
+#### 1. Clone the Repository
+
+```bash
+git clone https://github.com/chetankerhalkar/KYCComplianceAgent
+cd KYCComplianceAgent
+
+npm install
+npm run dev
+
+🔐 Environment Variables
+Create a .env file in your backend directory:
+
+GEMINI_API_KEY =your_openai_api_key
+PORT=5000
+🖼️ UI Preview
+Upload Panel	Results Panel	Admin Dashboard
+Drag & Drop, Progress Bar	GPT-based Risk Score + Reasoning	Filterable, Reviewer Controls
+
+MIT License. See LICENSE for details.
+
+🤖 Powered by
+Gemini
+
+Next.js + genkit
+
+Tailwind CSS
+
+✨ Credits
+Created by Chetan Kerhalkar – AICK (Artificial Intelligence Context Knowledge)
+Building intelligent tools for modern banking, finance, and compliance workflows.
+
+
+
+
+
+
+

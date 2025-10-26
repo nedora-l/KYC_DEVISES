@@ -1,0 +1,16 @@
+Date,Transaction_ID,Account_Number,Description,Amount,Currency,Transaction_Type,Counterparty,Country,Risk_Flag
+2024-09-01,TXN101,CY12345678901,Cash Deposit,49500.00,USD,Credit,Unknown Source,Cyprus,High
+2024-09-02,TXN102,CY12345678901,Wire Transfer,-45000.00,USD,Debit,Shell Company A,Panama,High
+2024-09-03,TXN103,CY12345678901,Cash Deposit,48750.00,USD,Credit,Unknown Source,Cyprus,High
+2024-09-04,TXN104,CY12345678901,Wire Transfer,-47000.00,USD,Debit,Offshore Holdings,Cayman Islands,High
+2024-09-05,TXN105,CY12345678901,Cryptocurrency Exchange,25000.00,BTC,Credit,Crypto Exchange X,Malta,High
+2024-09-06,TXN106,CY12345678901,Wire Transfer,-23000.00,USD,Debit,Trading Corp Ltd,British Virgin Islands,High
+2024-09-08,TXN107,CY12345678901,Cash Deposit,49900.00,USD,Credit,Unknown Source,Cyprus,High
+2024-09-09,TXN108,CY12345678901,SWIFT Transfer,-48500.00,USD,Debit,Global Investments,Switzerland,High
+2024-09-10,TXN109,CY12345678901,Structured Deposit,9900.00,USD,Credit,Multiple Sources,Cyprus,High
+2024-09-10,TXN110,CY12345678901,Structured Deposit,9800.00,USD,Credit,Multiple Sources,Cyprus,High
+2024-09-10,TXN111,CY12345678901,Structured Deposit,9700.00,USD,Credit,Multiple Sources,Cyprus,High
+2024-09-12,TXN112,CY12345678901,Hawala Transfer,75000.00,USD,Credit,Money Service Business,UAE,High
+2024-09-15,TXN113,CY12345678901,Real Estate Purchase,-2500000.00,USD,Debit,Luxury Properties Ltd,Monaco,High
+2024-09-18,TXN114,CY12345678901,Art Purchase,-500000.00,USD,Debit,Fine Arts Gallery,Switzerland,High
+2024-09-20,TXN115,CY12345678901,Casino Chips,100000.00,USD,Credit,Monte Carlo Casino,Monaco,High

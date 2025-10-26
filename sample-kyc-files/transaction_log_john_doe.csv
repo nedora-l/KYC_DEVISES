@@ -1,0 +1,13 @@
+Date,Transaction_ID,Account_Number,Description,Amount,Currency,Transaction_Type,Counterparty,Country,Risk_Flag
+2024-09-01,TXN001,FR76123456789,Salary Deposit,4500.00,EUR,Credit,Tech Corp France,France,Low
+2024-09-03,TXN002,FR76123456789,Rent Payment,-1200.00,EUR,Debit,Property Management,France,Low
+2024-09-05,TXN003,FR76123456789,Grocery Shopping,-85.50,EUR,Debit,Carrefour,France,Low
+2024-09-08,TXN004,FR76123456789,Freelance Payment,2250.00,EUR,Credit,Digital Agency,Germany,Low
+2024-09-12,TXN005,FR76123456789,Utility Bill,-150.75,EUR,Debit,EDF France,France,Low
+2024-09-15,TXN006,FR76123456789,Investment Transfer,-3000.00,EUR,Debit,Investment Fund,Luxembourg,Medium
+2024-09-18,TXN007,FR76123456789,ATM Withdrawal,-200.00,EUR,Debit,BNP Paribas ATM,France,Low
+2024-09-20,TXN008,FR76123456789,Consulting Fee,2000.00,EUR,Credit,Consulting Ltd,UK,Low
+2024-09-22,TXN009,FR76123456789,Online Purchase,-67.50,EUR,Debit,Amazon,France,Low
+2024-09-25,TXN010,FR76123456789,Insurance Premium,-245.00,EUR,Debit,AXA Insurance,France,Low
+2024-09-28,TXN011,FR76123456789,Restaurant,-89.25,EUR,Debit,Le Bistrot,France,Low
+2024-09-30,TXN012,FR76123456789,Dividend Payment,450.00,EUR,Credit,Stock Portfolio,France,Low

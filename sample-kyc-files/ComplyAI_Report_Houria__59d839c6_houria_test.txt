@@ -1,0 +1,27 @@
+ComplyAI - Compliance Report for Houria 
+
+Application ID: 59d839c6-3116-403b-81e6-edd296fe4ffb
+Status: Escalated
+Created At: October 26th, 2025 3:29 PM
+
+KYC Completeness: Complete
+KYC Reasoning: The provided KYC documents include a national identity card, a passport, and a selfie verification. The national identity card contains the individual's name, date of birth, place of birth, nationality, and document number. The passport includes the full name, nationality, date of birth, place of birth, passport number, and gender. The selfie verification confirms biometric verification. All required information appears to be present; therefore, the KYC documents are complete.
+
+AML Risk: Low
+AML Flags: 
+AML Reasoning: The KYC data appears valid. The transaction history shows regular transactions, including salary deposits, rent payments, and typical expenses. There are no unusually large or suspicious transactions. The transactions to Luxembourg and the UK are not inherently suspicious given the context of investment and consulting payments. No immediate AML red flags are apparent.
+
+Overall Summary: The KYC analysis reveals complete documentation, including a national ID, passport, and selfie verification, confirming identity details. AML risk flags are low, with a transaction history showing regular transactions like salary deposits, rent, and typical expenses. Transactions to Luxembourg and the UK are deemed not suspicious based on investment and consulting context. Overall, no immediate AML red flags are apparent.
+Overall Risk: Low
+
+Audit Trail:
+October 26th, 2025 3:29 PM - User: Application Created - Customer: Houria 
+October 26th, 2025 3:29 PM - AI Analyzer: KYC Completeness Analysis Started
+October 26th, 2025 3:29 PM - AI Analyzer: KYC Completeness Analysis Finished - Complete: true, Reasoning: The provided KYC documents include a national identity card, a passport, and a selfie verification. ...
+October 26th, 2025 3:29 PM - AI Analyzer: AML Risk Analysis Started
+October 26th, 2025 3:29 PM - AI Analyzer: AML Risk Analysis Finished - Risk: Low, Flags: 
+October 26th, 2025 3:29 PM - AI Analyzer: Compliance Summary Generation Started
+October 26th, 2025 3:29 PM - AI Analyzer: Compliance Summary Generation Finished - Overall Risk: Low
+October 26th, 2025 3:29 PM - System: Application Ready for Review
+October 26th, 2025 3:30 PM - Admin: Status Updated to Escalated
+October 26th, 2025 3:33 PM - Admin Reviewer: Comment Added - to show to higherups 
