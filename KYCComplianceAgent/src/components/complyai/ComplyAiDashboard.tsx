@@ -5,14 +5,16 @@ import React, { useState, useEffect } from 'react';
 import type { CustomerApplication, UploadedFile } from '@/lib/complyai-types';
 import { handleNewApplication, getApplications } from '@/lib/actions/complyai-actions';
 import { FileUploadSection } from './FileUploadSection';
+import { KycWizard } from './KycWizard';
 import { ApplicationList } from './ApplicationList';
 import { ApplicationDetails } from './ApplicationDetails';
+import { EscalationsQueue } from './EscalationsQueue';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton'; // For loading state
 import { ComplyAiLogo } from '@/components/complyai/icons'; // Assuming you have this
 import { Button } from '@/components/ui/button';
 
-type ViewState = 'list' | 'form' | 'details';
+type ViewState = 'list' | 'form' | 'details' | 'escalations';
 
 export function ComplyAiDashboard() {
   const [applications, setApplications] = useState<CustomerApplication[]>([]);
@@ -85,7 +87,8 @@ export function ComplyAiDashboard() {
 
     switch (viewState) {
       case 'form':
-        return <FileUploadSection onSubmit={handleSubmitApplication} isSubmitting={isSubmitting} />;
+        // Use the new wizard to enforce order; fallback to old section if needed.
+        return <KycWizard onSubmit={handleSubmitApplication} isSubmitting={isSubmitting} />;
       case 'details':
         if (selectedApplication) {
           return <ApplicationDetails application={selectedApplication} onApplicationUpdate={handleApplicationUpdate} onBackToList={() => { setSelectedApplication(null); setViewState('list'); }} />;
@@ -93,6 +96,8 @@ export function ComplyAiDashboard() {
         // Fallback if no selected application, though UI flow should prevent this
         setViewState('list'); 
         return null; 
+      case 'escalations':
+        return <EscalationsQueue onApplicationUpdate={handleApplicationUpdate} />;
       case 'list':
       default:
         return <ApplicationList applications={applications} onSelectApplication={handleSelectApplication} onNewApplication={() => setViewState('form')} />;
@@ -105,15 +110,23 @@ export function ComplyAiDashboard() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <ComplyAiLogo className="h-10 w-10 text-primary" />
-            <h1 className="font-headline text-4xl font-bold text-primary">ComplyAI</h1>
+            <h1 className="font-headline text-4xl font-bold text-primary">Direct devises Kyc</h1>
           </div>
-           {viewState !== 'list' && (
-            <Button variant="outline" onClick={() => { setSelectedApplication(null); setViewState('list'); }}>
-              Back to Dashboard
+          <div className="flex items-center gap-2">
+            {viewState !== 'list' && (
+              <Button variant="outline" onClick={() => { setSelectedApplication(null); setViewState('list'); }}>
+                Back to Dashboard
+              </Button>
+            )}
+            <Button variant={viewState === 'escalations' ? 'default' : 'outline'} onClick={() => setViewState('escalations')}>
+              Escalations
             </Button>
-          )}
-        </div>
-        <p className="text-muted-foreground mt-1">AI-Powered Compliance Analysis Dashboard</p>
+            <Button variant={viewState === 'form' ? 'default' : 'outline'} onClick={() => setViewState('form')}>
+              New Application
+            </Button>
+          </div>
+          </div>
+        <p className="text-muted-foreground mt-1">direct devises</p>
       </header>
       
       <main>
@@ -121,7 +134,7 @@ export function ComplyAiDashboard() {
       </main>
 
       <footer className="text-center mt-12 py-6 border-t text-sm text-muted-foreground">
-        &copy; {new Date().getFullYear()} ComplyAI. All rights reserved.
+        &copy; {new Date().getFullYear()} Direct devises Kyc. All rights reserved.
       </footer>
     </div>
   );

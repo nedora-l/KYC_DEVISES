@@ -1,7 +1,7 @@
 
 'use server';
 
-import type { CustomerApplication, UploadedFile, AuditEntry } from '@/lib/complyai-types';
+import type { CustomerApplication, UploadedFile, AuditEntry, EscalationItem, EscalationReason } from '@/lib/complyai-types';
 import { determineKycCompleteness } from '@/ai/flows/determine-kyc-completeness';
 import type { DetermineKycCompletenessOutput } from '@/ai/flows/determine-kyc-completeness';
 import { flagAmlRisks } from '@/ai/flows/flag-aml-risks';
@@ -9,6 +9,8 @@ import type { FlagAmlRisksOutput } from '@/ai/flows/flag-aml-risks';
 import { summarizeKycResults } from '@/ai/flows/summarize-kyc-results';
 import type { SummarizeKycResultsOutput } from '@/ai/flows/summarize-kyc-results';
 import { v4 as uuidv4 } from 'uuid'; // For generating unique IDs
+import { enqueueEscalation } from '@/lib/actions/escalation-actions';
+import { evaluateBiometrics } from '@/ai/biometrics/biometric-evaluator';
 
 // In a real app, this would be a database. For now, it's in-memory.
 // This state will reset on server restart.
@@ -53,6 +55,20 @@ export async function handleNewApplication(
     application.auditTrail.push(createAuditEntry('KYC Completeness Analysis Finished', 'AI Analyzer', `Complete: ${kycCompletenessResult.isComplete}, Reasoning: ${kycCompletenessResult.reasoning.substring(0,100)}...`));
     application.lastUpdatedAt = new Date().toISOString();
 
+    // Biometrics evaluation (heuristic placeholder)
+    application.auditTrail.push(createAuditEntry('Biometrics Evaluation Started', 'AI Analyzer'));
+    const selfieFile = kycFiles.find(f => f.metadata?.category === 'selfie')
+      || kycFiles.find(f => /selfie|portrait|photo/i.test(f.name))
+      || kycFiles.find(f => f.type.startsWith('image/')); // fallback: first image
+    const idFile = kycFiles.find(f => f.metadata?.category === 'id')
+      || kycFiles.find(f => /id|passport|card/i.test(f.name))
+      || kycFiles.find(f => /\.pdf$/i.test(f.name)); // loose fallback for doc
+    application.auditTrail.push(createAuditEntry('Biometrics Inputs Selected', 'AI Analyzer', `selfie=${selfieFile?.name || 'none'}, id=${idFile?.name || 'none'}, facesHint=${typeof selfieFile?.metadata?.facesCount === 'number' ? selfieFile?.metadata?.facesCount : 'n/a'}`));
+    const biometrics = await evaluateBiometrics({ selfieFile, idFile });
+    application.biometricsResult = biometrics;
+    application.auditTrail.push(createAuditEntry('Biometrics Evaluation Finished', 'AI Analyzer', `Match=${biometrics.faceMatchScore.toFixed(2)}, Liveness=${biometrics.livenessScore.toFixed(2)}, Deepfake=${biometrics.deepfakeConfidence.toFixed(2)}, Faces=${biometrics.facesCount}`));
+    application.lastUpdatedAt = new Date().toISOString();
+
     application.auditTrail.push(createAuditEntry('AML Risk Analysis Started', 'AI Analyzer'));
     // The flagAmlRisks flow expects a single data URI for kycData and transactionLogs.
     // We'll use the first KYC document and first transaction log. This is a simplification.
@@ -81,9 +97,49 @@ export async function handleNewApplication(
     application.complianceSummary = complianceSummary;
     application.auditTrail.push(createAuditEntry('Compliance Summary Generation Finished', 'AI Analyzer', `Overall Risk: ${complianceSummary.riskScore}`));
     application.lastUpdatedAt = new Date().toISOString();
+    // Auto-escalation rules
+    const reasons: EscalationReason[] = [];
+    const kycReasoning = (application.kycCompletenessResult?.reasoning || '').toLowerCase();
+    const amlRisk = application.amlRiskResult?.riskScore;
+    const overallRisk = application.complianceSummary?.riskScore;
 
-    application.status = 'PendingReview';
-    application.auditTrail.push(createAuditEntry('Application Ready for Review', 'System'));
+    // Biometrics-based rules
+    const bio = application.biometricsResult;
+    if (bio) {
+      if (bio.facesCount !== 1) reasons.push('MULTIPLE_FACES');
+      if (bio.faceMatchScore < 0.65) reasons.push('FACE_MISMATCH');
+      if (bio.livenessScore < 0.5) reasons.push('LIVENESS_LOW');
+      if (bio.deepfakeConfidence > 0.7) reasons.push('DEEPFAKE_SUSPECT');
+      if (bio.imageQualityScore < 0.6) reasons.push('LOW_QUALITY');
+    }
+
+    if (overallRisk === 'High' || amlRisk === 'High') {
+      reasons.push('HIGH_RISK');
+    }
+    if (kycReasoning.includes('selfie') || kycReasoning.includes('sample') || kycReasoning.includes('not a real face') || kycReasoning.includes('biometric')) {
+      reasons.push('SELFIE_SUSPECT');
+    }
+    if (application.kycCompletenessResult && application.kycCompletenessResult.isComplete === false && (amlRisk === 'Medium' || amlRisk === 'High')) {
+      reasons.push('LOW_COMPOSITE');
+    }
+
+    if (reasons.length > 0) {
+      const priority: 'High' | 'Medium' | 'Low' = reasons.includes('HIGH_RISK') ? 'High' : reasons.includes('SELFIE_SUSPECT') || reasons.includes('LOW_COMPOSITE') ? 'Medium' : 'Low';
+      const bioHigh = reasons.some(r => ['FACE_MISMATCH','LIVENESS_LOW','DEEPFAKE_SUSPECT','MULTIPLE_FACES','LOW_QUALITY'].includes(r));
+      const finalPriority: 'High' | 'Medium' | 'Low' = bioHigh ? 'High' : priority;
+      const esc = await enqueueEscalation(application, {
+        reason: reasons[0],
+        details: `Auto-escalation triggered: ${reasons.join(', ')}`,
+        priority: finalPriority,
+        riskScore: overallRisk,
+      });
+      application.escalationInfo = esc as EscalationItem;
+      application.status = 'Escalated';
+      application.auditTrail.push(createAuditEntry('Application Auto-Esalated', 'System', `${esc.reason} (${esc.priority})`));
+    } else {
+      application.status = 'PendingReview';
+      application.auditTrail.push(createAuditEntry('Application Ready for Review', 'System'));
+    }
     
   } catch (error: any) {
     console.error("Error during AI analysis:", error);

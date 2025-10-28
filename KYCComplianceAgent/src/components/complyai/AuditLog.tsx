@@ -47,7 +47,7 @@ export function AuditLog({ application, onCommentAdded }: AuditLogProps) {
   
   const handleDownloadReport = () => {
     // This is a placeholder. In a real app, generate a PDF or CSV.
-    const reportContent = `ComplyAI - Compliance Report for ${application.customerName}\n\n` +
+    const reportContent = `Direct devises Kyc - Compliance Report for ${application.customerName}\n\n` +
       `Application ID: ${application.id}\n` +
       `Status: ${application.status}\n` +
       `Created At: ${format(new Date(application.createdAt), "PPP p")}\n\n` +
@@ -67,7 +67,7 @@ export function AuditLog({ application, onCommentAdded }: AuditLogProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `ComplyAI_Report_${application.customerName.replace(/\s+/g, '_')}_${application.id.substring(0,8)}.txt`;
+    a.download = `DirectDevisesKyc_Report_${application.customerName.replace(/\s+/g, '_')}_${application.id.substring(0,8)}.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

@@ -40,7 +40,23 @@ export function ApplicationDetails({ application, onApplicationUpdate, onBackToL
         onApplicationUpdate(updatedApp);
         toast({ title: `Status updated to ${newStatus}`, variant: "default" });
       } else {
-        toast({ title: "Failed to update status", variant: "destructive" });
+        // Fallback: update locally if server action store is unavailable
+        const localUpdated: CustomerApplication = {
+          ...application,
+          status: newStatus,
+          lastUpdatedAt: new Date().toISOString(),
+          auditTrail: [
+            ...(application.auditTrail || []),
+            {
+              id: `${application.id}-local-${Date.now()}`,
+              timestamp: new Date().toISOString(),
+              actor: 'Client',
+              action: `Status Updated to ${newStatus} (local fallback)`,
+            },
+          ],
+        };
+        onApplicationUpdate(localUpdated);
+        toast({ title: `Status updated to ${newStatus} (local)`, description: 'Server store non joignable, mise à jour locale appliquée.', variant: "default" });
       }
     } catch (error) {
       toast({ title: "Error updating status", description: (error as Error).message, variant: "destructive" });

@@ -13,6 +13,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { IconUpload, IconPdf, IconImage, IconCsv, IconStatusOk, IconStatusError } from '@/components/complyai/icons';
 import { X } from 'lucide-react';
 import { v4 as uuidv4 } from 'uuid';
+import { detectFacesCountFromDataUri } from '@/ai/biometrics/face-detector-client';
 
 interface FileUploadSectionProps {
   onSubmit: (customerName: string, kycFiles: UploadedFile[], transactionLogs: UploadedFile[]) => Promise<void>;
@@ -71,6 +72,15 @@ export function FileUploadSection({ onSubmit, isSubmitting }: FileUploadSectionP
         fileListSetter(prev => prev.map(f => f.id === fileId ? { ...f, status: 'uploading', uploadProgress: 30 } : f));
         const dataUri = await readFileAsDataUri(file);
         fileListSetter(prev => prev.map(f => f.id === fileId ? { ...f, dataUri, uploadProgress: 100, status: 'uploaded' } : f));
+
+        // Lightweight face detection hint (client-side only)
+        const isImage = file.type.startsWith('image/') || /\.(png|jpg|jpeg)$/i.test(file.name);
+        if (isImage) {
+          const faces = await detectFacesCountFromDataUri(dataUri);
+          if (typeof faces === 'number') {
+            fileListSetter(prev => prev.map(f => f.id === fileId ? { ...f, metadata: { ...(f.metadata || {}), facesCount: faces } } : f));
+          }
+        }
       } catch (error) {
         console.error("Error reading file:", error);
         fileListSetter(prev => prev.map(f => f.id === fileId ? { ...f, status: 'error', errorMessage: 'Error reading file' } : f));
@@ -136,7 +146,7 @@ export function FileUploadSection({ onSubmit, isSubmitting }: FileUploadSectionP
           <div className="flex items-center gap-2">
             {file.status === 'uploading' && <Progress value={file.uploadProgress} className="w-20 h-2" />}
             {file.status === 'uploaded' && <IconStatusOk className="w-5 h-5" />}
-            {file.status === 'error' && <IconStatusError className="w-5 h-5" titleAccess={file.errorMessage}/>}
+            {file.status === 'error' && <IconStatusError className="w-5 h-5" title={file.errorMessage}/>}
             <Button variant="ghost" size="sm" onClick={() => removeFile(file.id, type)} aria-label={`Remove ${file.name}`}>
               <X className="w-4 h-4" />
             </Button>

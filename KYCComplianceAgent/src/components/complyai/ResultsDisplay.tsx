@@ -132,6 +132,26 @@ export function ResultsDisplay({ application }: ResultsDisplayProps) {
             </AccordionItem>
           )}
         </Accordion>
+        {/* Biometrics metrics */}
+        {application.biometricsResult && (
+          <div className="mt-6">
+            <h3 className="text-lg font-semibold">Biometrics</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2 text-sm">
+              <div>
+                <p><strong>Face Match Score:</strong> {application.biometricsResult.faceMatchScore.toFixed(2)}</p>
+                <p><strong>Liveness Score:</strong> {application.biometricsResult.livenessScore.toFixed(2)}</p>
+                <p><strong>Deepfake Confidence:</strong> {application.biometricsResult.deepfakeConfidence.toFixed(2)}</p>
+              </div>
+              <div>
+                <p><strong>Faces Detected:</strong> {application.biometricsResult.facesCount}</p>
+                <p><strong>Image Quality:</strong> {application.biometricsResult.imageQualityScore.toFixed(2)}</p>
+                {application.biometricsResult.reasoning && (
+                  <p className="text-muted-foreground mt-1"><strong>Reasoning:</strong> {application.biometricsResult.reasoning}</p>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </CardContent>
     </Card>
   );

@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'ComplyAI',
-  description: 'AI-Powered Compliance Analysis',
+  title: 'Direct devises Kyc',
+  description: 'direct devises',
 };
 
 export default function RootLayout({
